@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Terracce · Menyu</title>
+<meta name="description" content="La Terracce restoranının menyusu: plovlar, kabablar, balıq, sac, pasta, desertlər. Bakı, Əhməd Rəcəbli 31/5, Aztex Plaza, 6-cı mərtəbə.">
+<meta property="og:title" content="La Terracce · Menyu">
+<meta property="og:description" content="Plovlar, kabablar, balıq, sac, pasta, desertlər. Aztex Plaza, 6-cı mərtəbə.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#15181a">
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('mv')</script>
+<link rel="icon" href="img/nar.webp">
+<link rel="preload" as="image" href="img/h/giris.webp?v=7" imagesrcset="img/h/giris-m.webp?v=7 1440w,img/h/giris.webp?v=7 2160w" imagesizes="(min-width:900px) 72vh,64vh" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/serif-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/serif-latin-ext.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=7">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<a class="skip" href="#menu">Menyuya keç</a>
+<header class="hero" id="bas">
+  <div class="hf"><img class="hi" src="img/h/giris.webp?v=7" srcset="img/h/giris-m.webp?v=7 1440w,img/h/giris.webp?v=7 2160w" sizes="(min-width:900px) 72vh,64vh" alt="La Terracce-nin zalı: iri şam ağacı, qara-ağ mərmər döşəmə" width="2160" height="2700"></div>
+  <img class="logo" src="img/logo.webp" alt="La Terracce Restaurant &amp; Lounge" width="900" height="268">
+  <div class="ht">
+    <h1><span>Zalları gəz,</span> <span>yeməyini seç</span></h1>
+    <p>Ailəvi məkan, canlı musiqi. Aztex Plaza, 6-cı mərtəbə.</p>
+    <p class="hb"><a class="btn" href="#zallar">Menyuya bax</a><a class="btn line" href="tel:+994508007722">Masa sifariş et</a></p>
+  </div>
+  <div class="flip" id="flip" aria-hidden="true"></div>
+  <script>
+  /* döşəmə xanaları ilk kadrdan hazırdır; foto açılan kimi (ən çoxu 1,2 s) yığılır */
+  (function (d) {
+    var f = document.getElementById('flip'); if (!d.classList.contains('mv')) return f.remove();
+    var n = innerWidth < 900 ? 4 : 7, r = Math.ceil(f.offsetHeight / (f.offsetWidth / n)), h = '', i, c, on;
+    f.style.setProperty('--n', n);
+    for (i = 0; i < r; i++) for (c = 0; c < n; c++) h += '<b class="' + ((i + c) % 2 ? 'w' : 'k') + '" style="--d:' + (i + c) * 30 + 'ms"></b>';
+    f.innerHTML = h;
+    window.acil = function () { if (on) return; on = 1; requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('ac'); setTimeout(function () { f.remove(); }, 1300); }); }); };
+    setTimeout(acil, 1200);
+  })(document.documentElement);
+  </script>
+</header>
+<section class="halls" id="zallar" aria-label="Zallar üzrə bölmələr"><div id="halls"></div></section>
+<nav class="bar" id="bar" aria-label="Bölmələr"><button type="button" id="dQ" aria-label="Axtar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><div class="tabs" id="tabs"></div></nav>
+<main id="menu"></main>
+<footer class="z k end" id="elaqe">
+  <div class="hall"><div class="hs"><img src="img/h/son.webp?v=7" alt="Çəhrayı zal: dəyirmi süfrə və yaşıl tağlar" loading="lazy" decoding="async"><i class="edge"></i><h2>Masa sifarişi</h2></div></div>
+  <div class="body"><div class="e">
+    <p class="lead">Kabinetlər depozitsizdir. Ad günü, nişan və banket üçün zal seçmək istəyirsinizsə, zəng edin.</p>
+    <p class="hb"><a class="btn" href="tel:+994508007722">050 800 77 22</a><a class="btn line" href="https://www.instagram.com/laterraccebaku">Instagram</a></p>
+    <dl>
+      <div><dt>Ünvan</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Terracce%2C%20Aztex%20Plaza%2C%20%C6%8Fhm%C9%99d%20R%C9%99c%C9%99bli%2031%2F5%2C%20Bak%C4%B1">Əhməd Rəcəbli 31/5, Aztex Plaza, 6-cı mərtəbə</a></dd></div>
+      <div><dt>Ad günü menyusu</dt><dd>Nəfərə 33 ₼, həftəiçi, ən azı 4 nəfər. Servis haqqı 6 %.</dd></div>
+    </dl>
+  </div></div>
+</footer>
+<button class="cart" id="dList" type="button" hidden><span>Siyahım</span><b id="cnt"></b><em id="sum"></em></button>
+<dialog class="dlg sheet" id="sheet" aria-label="Yemək"><div class="in" id="shIn" data-lenis-prevent></div></dialog>
+<dialog class="dlg nav" id="nav" aria-label="Axtarış"><div class="in" data-lenis-prevent><form class="qf" id="qf" role="search"><input id="q" type="search" placeholder="Yemək axtar" aria-label="Yemək axtar" autocomplete="off" enterkeyhint="search"><button type="button" class="x" data-x aria-label="Bağla">×</button></form><div id="navB"></div></div></dialog>
+<dialog class="dlg list" id="list" aria-label="Siyahım"><div class="in" id="liIn" data-lenis-prevent></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="lenis.min.js"></script>
+<script src="menu.js?v=7"></script>
+<script src="app.js?v=7"></script>
+</body>
+</html>
