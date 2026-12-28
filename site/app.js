@@ -1,13 +1,13 @@
 /* La Terracce e-menyusu. Data menu.js-dən gəlir (../build.py) */
 (function () {
   'use strict';
-  var M = window.MENU, V = '?v=7';
+  var M = window.MENU, V = '?v=8';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var calm = !document.documentElement.classList.contains('mv');
   var money = function (v) { return (Number.isInteger(v) ? v : v.toFixed(2)) + ' ₼'; };
-  var fold = function (s) { return String(s).toLowerCase().replace(/ə/g, 'e').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
+  var fold = function (s) { return String(s).toLowerCase().replace(/ə/g, 'e').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9а-я]+/g, ' ').trim(); };
   var PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
   var dish = function (f, s) { return 'img/d/' + f + (s ? '-s' : '') + '.webp' + V; };
 
@@ -118,8 +118,8 @@
   /* ---------- axtarış və keçid ---------- */
   function hits(v) {
     var w = fold(v).split(' ').filter(Boolean); if (!w.length) return null;
-    return ALL.map(function (o, i) { return i; }).filter(function (i) { var t = ' ' + fold(ALL[i].n + ' ' + (ALL[i].d || '') + ' ' + ALL[i].z); return w.every(function (x) { return t.indexOf(' ' + x) > -1 || x.length > 3 && t.indexOf(x) > -1; }); })
-      .sort(function (a, b) { var r = function (i) { var k = (' ' + fold(ALL[i].n)).indexOf(' ' + w[0]); return k < 0 ? 999 : k; }; return r(a) - r(b); });
+    return ALL.map(function (o, i) { return i; }).filter(function (i) { var t = ' ' + fold(DIL.all(ALL[i].n) + ' ' + DIL.all(ALL[i].d) + ' ' + DIL.all(ALL[i].z)); return w.every(function (x) { return t.indexOf(' ' + x) > -1 || x.length > 3 && t.indexOf(x) > -1; }); })
+      .sort(function (a, b) { var r = function (i) { var k = (' ' + fold(DIL.tr(ALL[i].n))).indexOf(' ' + w[0]); return k < 0 ? 999 : k; }; return r(a) - r(b); });
   }
   function drawNav() {
     var r = hits($('#q').value);
@@ -143,10 +143,13 @@
     var p = e.target.closest('[data-add]'); if (p) { put(+p.dataset.add, 1); return fly($('img', p.closest('article'))); }
     var t = e.target.closest('#menu [data-i]'); if (t) { fill(+t.dataset.i); openD($('#sheet')); }
   });
-  var tabs = $('#tabs'), pill = $('.pill'), io = new IntersectionObserver(function (en) {
+  var tabs = $('#tabs'), pill = $('.pill');
+  function mark(a) { pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)'; }
+  addEventListener('resize', function () { var a = $('[aria-current]', tabs); if (a) mark(a); }); /* dil dəyişəndə adların eni dəyişir */
+  var io = new IntersectionObserver(function (en) {
     en.forEach(function (x) { var a = $('a[href="#' + x.target.id + '"]', tabs); if (a) x.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
     var a = $('[aria-current]', tabs); pill.style.opacity = a ? 1 : 0; if (!a) return;
-    pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+    mark(a);
     if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: a.offsetLeft - 12, behavior: calm ? 'instant' : 'smooth' });
   }, { rootMargin: '-30% 0px -69% 0px' });
   $$('#menu>section').forEach(function (x) { io.observe(x); });
